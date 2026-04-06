@@ -11,8 +11,7 @@ from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.contrib.auth.decorators import login_required, user_passes_test
 import requests
-import os
-stripe.api_key = os.getenv("STRIPE_SECRET_KEY")
+
 
 
 
@@ -256,9 +255,13 @@ def create_checkout_session(request):
             }
 
             # PayMongo uses Basic Auth. We pass the Secret Key as the username.
+            # ✅ Use environment variable for PayMongo
+            import os
             import base64
-            secret_key = "sk_live_YVmnF5uN5BgdYta7xcxnPuiT" # Replace with sk_test for testing!
+
+            secret_key = os.getenv("PAYMONGO_SECRET_KEY")
             auth_str = f"{secret_key}:"
+            encoded_auth = base64.b64encode(auth_str.encode()).decode()
             encoded_auth = base64.b64encode(auth_str.encode()).decode()
 
             headers = {
